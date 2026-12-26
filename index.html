@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy birthday, Ridhima Di</title>
+<meta name="description" content="Seven eras, thirteen candles, all of it made of code. Sound on.">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="theme-color" content="#0a0308">
+<meta property="og:title" content="Happy birthday, Ridhima Di">
+<meta property="og:description" content="Seven eras, thirteen candles, all of it made of code. Sound on.">
+<meta property="og:image" content="https://raspugta.github.io/happy-birthday-ridhima-di/photos/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239c1230'/%3E%3Cpath d='M16 26C4 18 8 8 13 9c2 0 3 3 3 3s1-3 3-3c5-1 9 9-3 17z' fill='%23ffd98a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Cormorant+Garamond:ital,wght@1,600&family=Dancing+Script:wght@700&family=Great+Vibes&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;800&family=Limelight&family=Pacifico&family=Pinyon+Script&family=UnifrakturCook:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.js","three/addons/postprocessing/EffectComposer.js":"./vendor/three.js","three/addons/postprocessing/RenderPass.js":"./vendor/three.js","three/addons/postprocessing/UnrealBloomPass.js":"./vendor/three.js","three/addons/postprocessing/OutputPass.js":"./vendor/three.js"}}
+</script>
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/words.js">
+<link rel="modulepreload" href="js/audio.js">
+<link rel="modulepreload" href="js/fx.js">
+<link rel="modulepreload" href="js/eras.js">
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="Thousands of characters of code forming Ridhima's photos, then a birthday cake"></canvas>
+<div id="scatter" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header id="title" class="off"><h1>Happy Birthday</h1><p>Ridhima Di</p></header>
+
+<aside id="ide" class="off">
+  <h2 id="eraName"></h2>
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span id="file"></span><span id="track"></span></div>
+    <pre id="code"></pre>
+    <div class="status"><span id="stat">rendering</span><b><i id="prog"></i></b></div>
+  </div>
+  <div class="ctl">
+    <nav id="dots" aria-label="Eras"></nav>
+    <button id="back" type="button">Skip to cake</button>
+    <button id="next" type="button" class="main">Next era</button>
+  </div>
+</aside>
+
+<p id="caption" aria-live="polite"></p>
+
+<div id="wish" class="off">
+  <p>Now blow out the candles</p>
+  <div><button id="mic" type="button" class="main">Blow into the mic</button><button id="tap" type="button">Tap to blow</button></div>
+  <b id="meter"><i></i></b>
+</div>
+
+<nav id="hud" class="off">
+  <p>Drag to spin. Tap a photo to open it, or the sky for fireworks.</p>
+  <button id="letterBtn" type="button" class="main">Read the letter</button>
+  <button id="replay" type="button">Run it again</button>
+</nav>
+
+<button id="sound" type="button" aria-pressed="true">Sound on</button>
+
+<section id="intro">
+  <pre id="boot" aria-hidden="true"></pre>
+  <h2>for Ridhima Di</h2>
+  <button id="start" type="button" class="main" disabled>Compiling…</button>
+  <p>Turn your sound on</p>
+</section>
+
+<section id="letter" class="off" role="dialog" aria-label="Letter">
+  <article>
+    <p id="letterText"></p>
+    <p id="letterSign"></p>
+    <button id="closeLetter" type="button" class="main">Close</button>
+  </article>
+</section>
+
+<div id="fallback" hidden>
+  <h2>Happy birthday, Ridhima Di</h2>
+  <p>The full show needs WebGL. Open this link in an up-to-date Chrome, Safari or Firefox.</p>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

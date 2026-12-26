@@ -1,0 +1,81 @@
+// eras.js — the words. Change names, jokes and the letter here.
+export const NAME = 'Ridhima Di';
+
+export const LETTER = `Happy birthday, Di.
+
+Every era of you has been a good one. The jewelled one, the pink one, even the one where you refused to smile.
+
+I hope this new one is loud and a little sparkly, and full of people who know all the words.`;
+export const SIGN = 'Love, the one who gets to call you Di';
+
+// tint = the era's colour, key = how far the music shifts, code = what types itself beside the photo
+export const ERAS = [
+  {
+    id: 'showgirl', name: 'The Life of a Showgirl', tint: '#ff6a1f', key: 0,
+    code: `const di = await load("tiny.jpg");
+di.wear(headpiece, coins, goldTrim);
+stage.backdrop = "tinsel";
+
+// nobody has ever been this
+// dressed up for one photo
+di.face;  // → "wait, what?"`,
+  },
+  {
+    id: 'evermore', name: 'evermore', tint: '#e8871e', key: -3,
+    code: `const knit = new Jumper("orange");
+
+for (const edge of knit.edges) {
+  edge.add(stripes);
+}
+
+di.wave(crowd);  // → one hand out`,
+  },
+  {
+    id: 'reputation', name: 'reputation', tint: '#8f96a3', key: -5,
+    code: `try {
+  di.smile();
+} catch (look) {
+  // TypeError: she refused
+  photographer.apologise();
+}
+
+di.stare.power;  // → 9001`,
+  },
+  {
+    id: 'speaknow', name: 'Speak Now', tint: '#9b51e0', key: 2,
+    code: `portrait.centre === di;  // → true
+
+di.speak();     // → undefined
+di.smile;       // → null
+di.isInCharge;  // → true`,
+  },
+  {
+    id: 'red', name: 'Red', tint: '#f0202f', key: 4,
+    code: `di.top = "red";
+di.jeans.add(flowers);
+di.arm.raise({ when: "now" });
+
+while (music.playing) {
+  di.dance();
+}`,
+  },
+  {
+    id: 'lover', name: 'Lover', tint: '#ff6fae', key: 5,
+    code: `di.outfit.fill("pink");
+di.necklaces = 2;
+di.hands.up();
+
+crowd.noise = Infinity;
+// she knew it was a stage`,
+  },
+  {
+    id: 'fearless', name: 'Fearless', tint: '#f5b82e', key: 7,
+    code: `const di = await load("today.jpg");
+
+di.hair.upgrade();
+di.eyes === sameAsBefore;  // → true
+squad.centre = di;  // as always
+
+export default di;  // finished product`,
+  },
+];
