@@ -35,7 +35,13 @@ export class Sound {
     this.muted = m;
     if (!this.ctx) return;
     this.master.gain.cancelScheduledValues(this.now);
-    this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.now, 0.08);
+    this.master.gain.setTargetAtTime(m || this.ducked ? 0 : 0.9, this.now, 0.08);
+  }
+
+  /** step aside while a real song plays */
+  duck(on) {
+    if (this.ctx && !this.muted) this.master.gain.setTargetAtTime(on ? 0 : 0.9, this.now, 0.15);
+    this.ducked = on;
   }
 
   impulse(sec) {

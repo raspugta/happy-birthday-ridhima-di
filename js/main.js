@@ -304,18 +304,32 @@ function faceFront(dur) {
 
 /* the show moves on by itself; a tap hurries it along */
 let cmd = null, wake = null;
-function go(c) { cmd = c; rush = 5; wake?.(); }
+function go(c) { stopSong(); cmd = c; rush = 5; wake?.(); }
 const hold = (s) => new Promise((res) => {
   if (cmd !== null) return res();
-  const id = s < 1e4 ? setTimeout(() => wake?.(), s * 1000) : 0;
+  const id = s < 1e4 ? setTimeout(() => { if (song) overdue = true; else wake?.(); }, s * 1000) : 0;
   wake = () => { clearTimeout(id); wake = null; res(); };
 });
 
+/* the real song, from her official channel; the show waits while it plays */
+let song = false, overdue = false;
+function playSong() {
+  const s = shots[Math.max(0, shots.findIndex((x) => x.id === $('ide').dataset.era))].song, f = document.createElement('iframe');
+  song = true; sound.duck(true);
+  f.src = `https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&playsinline=1&rel=0`;
+  f.title = `${s.title} by Taylor Swift, official lyric video`; f.allow = 'autoplay; encrypted-media; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  $('video').replaceChildren(f); $('video').hidden = false; $('song').setAttribute('aria-pressed', 'true');
+}
+function stopSong() {
+  if (!song) return;
+  song = false; sound.duck(false); $('video').replaceChildren(); $('video').hidden = true; $('song').setAttribute('aria-pressed', 'false');
+  if (overdue) { overdue = false; const w = wake; setTimeout(() => { if (!song && w === wake) wake?.(); }, 2500); }
+}
 async function renderEra(i) {
   const s = shots[i], e = $('ide');
   await s.ready;
   setTint(s.tint); sound.groove(s.key); to(state, 'bloom', 0.2, 1);
-  const label = () => { e.dataset.era = s.id; $('eraName').textContent = s.name; };
+  const label = () => { e.dataset.era = s.id; $('eraName').textContent = s.name; $('songName').textContent = s.song.title; $('songLine').textContent = s.song.line; };
   if (e.classList.contains('off')) label();   // so the photo knows how much room it has
   e.classList.add('off');
   setTimeout(() => {
@@ -348,7 +362,7 @@ async function tour(i, auto) {
   while (i < shots.length) {
     cmd = null; rush = 1;
     await renderEra(i);
-    await hold(auto ? 4.2 : 1e9);
+    await hold(auto ? 6.5 : 1e9);
     const c = cmd; cmd = null; rush = 1;
     await unrender();
     if (c === 'back') break;
@@ -646,6 +660,7 @@ addEventListener('wheel', (e) => { if (state.phase === 'explore' && !state.viewi
 addEventListener('keydown', (e) => { if (state.viewing && e.key === 'ArrowRight') go('next'); if (state.viewing && e.key === 'ArrowLeft') go(Math.max(0, current - 1)); if (e.key === 'Escape' && !$('letter').classList.contains('off')) $('closeLetter').click(); });
 $('start').onclick = () => { if (state.phase === 'intro') story(); };
 $('next').onclick = () => go('next'); $('back').onclick = () => go('back');
+$('song').onclick = () => (song ? stopSong() : playSong());
 $('tap').onclick = blow; $('mic').onclick = startMic;
 $('letterBtn').onclick = openLetter; $('replay').onclick = () => location.reload();
 $('sound').onclick = () => { sound.setMuted(!sound.muted); $('sound').textContent = sound.muted ? 'Sound off' : 'Sound on'; $('sound').setAttribute('aria-pressed', !sound.muted); };

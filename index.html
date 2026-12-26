@@ -40,7 +40,12 @@
     <div class="bar"><i></i><i></i><i></i><span id="file"></span><span id="track"></span></div>
     <pre id="code"></pre>
     <div class="status"><span id="stat">rendering</span><b><i id="prog"></i></b></div>
+    <div id="video" hidden></div>
   </div>
+  <button id="song" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4v16l13-8z"/><path class="halt" d="M6 6h12v12H6z"/></svg>
+    <span><b id="songName"></b><em id="songLine"></em></span>
+  </button>
   <div class="ctl">
     <nav id="dots" aria-label="Eras"></nav>
     <button id="back" type="button">Skip to cake</button>

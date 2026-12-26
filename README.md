@@ -2,7 +2,7 @@
 
 Seven eras, thirteen candles, all of it made of code. Her photos are drawn with this site's own source, in Three.js and GLSL, and every sound is synthesised live.
 
-- `js/eras.js`: her name, the jokes and the letter. Edit the words here.
+- `js/eras.js`: her name, the songs, the jokes and the letter. Edit the words here.
 - `js/main.js`: the show, the shaders and the camera.
 - `js/words.js`: the cake and the giant name.
 
