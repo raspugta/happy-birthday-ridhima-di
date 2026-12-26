@@ -269,10 +269,15 @@ plane.renderOrder = 1; plane.visible = false; scene.add(plane);
 
 function loadShots() {
   const L = new THREE.TextureLoader();
-  return Promise.all(shots.map((s) => L.loadAsync(`photos/${s.id}.jpg`).then((t) => {
+  // the first photo gets the whole line to itself; the rest arrive while the show runs
+  const get = (s) => L.loadAsync(`photos/${s.id}.webp`).catch(() => L.loadAsync(`photos/${s.id}.webp?again`)).then((t) => {
     t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8;
-    s.tex = t; s.ar = t.image.width / t.image.height;
-  })));
+    renderer.initTexture(t); s.tex = t;
+  });
+  shots[0].ready = get(shots[0]);
+  let queue = shots[0].ready;
+  for (const s of shots.slice(1)) queue = s.ready = queue.then(() => get(s));
+  queue.then(buildRing);
 }
 const PD = 16;
 const tall = () => innerWidth <= innerHeight;
@@ -308,6 +313,7 @@ const hold = (s) => new Promise((res) => {
 
 async function renderEra(i) {
   const s = shots[i], e = $('ide');
+  await s.ready;
   setTint(s.tint); sound.groove(s.key); to(state, 'bloom', 0.2, 1);
   const label = () => { e.dataset.era = s.id; $('eraName').textContent = s.name; };
   if (e.classList.contains('off')) label();   // so the photo knows how much room it has
@@ -695,7 +701,7 @@ function frame() {
 
 /* ================================================================ boot */
 async function boot() {
-  const pics = loadShots();
+  loadShots();
   const source = await fetch(import.meta.url).then((r) => r.text()).catch(() => 'const ridhimaDi = love;');
   SOURCE = source.replace(/\s+/g, '·').replace(/[^\x21-\x7e·]/g, '');
   LINES = source.split('\n').map((l) => l.trim()).filter((l) => l.length > 18 && !l.startsWith('/*') && !/^[})\]]/.test(l));
@@ -703,8 +709,8 @@ async function boot() {
   const css = $('fonts');
   if (css.media === 'print') await Promise.race([new Promise((r) => css.addEventListener('load', r)), new Promise((r) => setTimeout(r, 3500))]);
   const fonts = ['700 48px "Dancing Script"', '800 48px "JetBrains Mono"', '400 48px Pacifico'].map((f) => document.fonts.load(f).catch(() => {}));
-  await Promise.all([pics, Promise.race([Promise.all(fonts), new Promise((r) => setTimeout(r, 4000))])]);
-  buildWords(); buildRing(); place(0); U.uGB.value.copy(U.uGA.value); U.uTexB.value = shots[0].tex;
+  await Promise.all([shots[0].ready, Promise.race([Promise.all(fonts), new Promise((r) => setTimeout(r, 4000))])]);
+  buildWords(); place(0); U.uGB.value.copy(U.uGA.value); U.uTexB.value = shots[0].tex;
   renderer.setAnimationLoop(frame);
   setInterval(scatter, 420);
   $('start').disabled = false; $('start').textContent = 'Run birthday.js';

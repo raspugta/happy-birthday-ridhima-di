@@ -11,7 +11,7 @@ export const SIGN = 'Love, the one who gets to call you Di';
 // tint = the era's colour, key = how far the music shifts, code = what types itself beside the photo
 export const ERAS = [
   {
-    id: 'showgirl', name: 'The Life of a Showgirl', tint: '#ff6a1f', key: 0,
+    id: 'showgirl', ar: 1280 / 720, name: 'The Life of a Showgirl', tint: '#ff6a1f', key: 0,
     code: `const di = await load("tiny.jpg");
 di.wear(headpiece, coins, goldTrim);
 stage.backdrop = "tinsel";
@@ -21,7 +21,7 @@ stage.backdrop = "tinsel";
 di.face;  // → "wait, what?"`,
   },
   {
-    id: 'evermore', name: 'evermore', tint: '#e8871e', key: -3,
+    id: 'evermore', ar: 720 / 1220, name: 'evermore', tint: '#e8871e', key: -3,
     code: `const knit = new Jumper("orange");
 
 for (const edge of knit.edges) {
@@ -31,7 +31,7 @@ for (const edge of knit.edges) {
 di.wave(crowd);  // → one hand out`,
   },
   {
-    id: 'reputation', name: 'reputation', tint: '#8f96a3', key: -5,
+    id: 'reputation', ar: 720 / 1280, name: 'reputation', tint: '#8f96a3', key: -5,
     code: `try {
   di.smile();
 } catch (look) {
@@ -42,7 +42,7 @@ di.wave(crowd);  // → one hand out`,
 di.stare.power;  // → 9001`,
   },
   {
-    id: 'speaknow', name: 'Speak Now', tint: '#9b51e0', key: 2,
+    id: 'speaknow', ar: 1230 / 855, name: 'Speak Now', tint: '#9b51e0', key: 2,
     code: `portrait.centre === di;  // → true
 
 di.speak();     // → undefined
@@ -50,7 +50,7 @@ di.smile;       // → null
 di.isInCharge;  // → true`,
   },
   {
-    id: 'red', name: 'Red', tint: '#f0202f', key: 4,
+    id: 'red', ar: 700 / 1085, name: 'Red', tint: '#f0202f', key: 4,
     code: `di.top = "red";
 di.jeans.add(flowers);
 di.arm.raise({ when: "now" });
@@ -60,7 +60,7 @@ while (music.playing) {
 }`,
   },
   {
-    id: 'lover', name: 'Lover', tint: '#ff6fae', key: 5,
+    id: 'lover', ar: 786 / 1250, name: 'Lover', tint: '#ff6fae', key: 5,
     code: `di.outfit.fill("pink");
 di.necklaces = 2;
 di.hands.up();
@@ -69,7 +69,7 @@ crowd.noise = Infinity;
 // she knew it was a stage`,
   },
   {
-    id: 'fearless', name: 'Fearless', tint: '#f5b82e', key: 7,
+    id: 'fearless', ar: 960 / 1280, name: 'Fearless', tint: '#f5b82e', key: 7,
     code: `const di = await load("today.jpg");
 
 di.hair.upgrade();
